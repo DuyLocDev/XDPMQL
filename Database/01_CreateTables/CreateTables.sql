@@ -1,0 +1,281 @@
+﻿-- 01_CreateTables
+-- Tao database, cac bang va cac rang buoc du lieu.
+
+USE [master]
+GO
+/****** Object:  Database [QL_NhapKhoVPP]    Script Date: 12/14/2026 10:21:17 AM ******/
+CREATE DATABASE [QL_NhapKhoVPP]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'QL_NhapKhoVPP', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL14.SQLEXPRESS\MSSQL\DATA\QL_NhapKhoVPP.mdf' , SIZE = 8192KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'QL_NhapKhoVPP_log', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL14.SQLEXPRESS\MSSQL\DATA\QL_NhapKhoVPP_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET COMPATIBILITY_LEVEL = 140
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [QL_NhapKhoVPP].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET AUTO_CLOSE ON 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET  ENABLE_BROKER 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET RECOVERY SIMPLE 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET  MULTI_USER 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [QL_NhapKhoVPP] SET QUERY_STORE = OFF
+GO
+USE [QL_NhapKhoVPP]
+GO
+/****** Object:  Table [dbo].[ChiTietPhieuNhap]    Script Date: 12/14/2026 10:21:17 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ChiTietPhieuNhap](
+	[MaPhieuNhap] [int] NOT NULL,
+	[MaSanPham] [varchar](20) NOT NULL,
+	[SoLuongTheoChungTu] [int] NOT NULL,
+	[SoLuongThucNhap] [int] NOT NULL,
+	[DonGia] [decimal](18, 0) NOT NULL,
+ CONSTRAINT [PK_ChiTietPhieuNhap] PRIMARY KEY CLUSTERED 
+(
+	[MaPhieuNhap] ASC,
+	[MaSanPham] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[DanhMuc]    Script Date: 12/14/2026 10:21:17 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[DanhMuc](
+	[MaDanhMuc] [varchar](20) NOT NULL,
+	[TenDanhMuc] [nvarchar](100) NOT NULL,
+	[MoTa] [nvarchar](255) NULL,
+	[TrangThai] [bit] NOT NULL,
+ CONSTRAINT [PK_DanhMuc] PRIMARY KEY CLUSTERED 
+(
+	[MaDanhMuc] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY],
+ CONSTRAINT [UQ_DanhMuc_TenDanhMuc] UNIQUE NONCLUSTERED 
+(
+	[TenDanhMuc] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[NguoiDung]    Script Date: 12/14/2026 10:21:17 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[NguoiDung](
+	[MaNguoiDung] [varchar](20) NOT NULL,
+	[TenDangNhap] [varchar](50) NOT NULL,
+	[MatKhauBam] [char](64) NOT NULL,
+	[HoTen] [nvarchar](100) NOT NULL,
+	[VaiTro] [varchar](20) NOT NULL,
+	[TrangThai] [bit] NOT NULL,
+ CONSTRAINT [PK_NguoiDung] PRIMARY KEY CLUSTERED 
+(
+	[MaNguoiDung] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY],
+ CONSTRAINT [UQ_NguoiDung_TenDangNhap] UNIQUE NONCLUSTERED 
+(
+	[TenDangNhap] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[NhaCungCap]    Script Date: 12/14/2026 10:21:17 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[NhaCungCap](
+	[MaNCC] [varchar](20) NOT NULL,
+	[TenNCC] [nvarchar](150) NOT NULL,
+	[DiaChi] [nvarchar](255) NULL,
+	[SoDienThoai] [varchar](15) NOT NULL,
+	[Email] [varchar](100) NULL,
+	[NguoiLienHe] [nvarchar](100) NULL,
+	[TrangThai] [bit] NOT NULL,
+ CONSTRAINT [PK_NhaCungCap] PRIMARY KEY CLUSTERED 
+(
+	[MaNCC] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY],
+ CONSTRAINT [UQ_NhaCungCap_TenNCC] UNIQUE NONCLUSTERED 
+(
+	[TenNCC] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[PhieuNhap]    Script Date: 12/14/2026 10:21:17 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[PhieuNhap](
+	[MaPhieuNhap] [int] IDENTITY(1,1) NOT NULL,
+	[NgayNhap] [date] NOT NULL,
+	[MaNCC] [varchar](20) NOT NULL,
+	[SoChungTu] [nvarchar](30) NULL,
+	[MaNguoiLap] [varchar](20) NOT NULL,
+	[NguoiXacNhan] [varchar](20) NULL,
+	[NgayXacNhan] [datetime] NULL,
+	[LyDoTuChoi] [nvarchar](255) NULL,
+	[GhiChu] [nvarchar](255) NULL,
+	[TrangThai] [nvarchar](20) NOT NULL,
+ CONSTRAINT [PK_PhieuNhap] PRIMARY KEY CLUSTERED 
+(
+	[MaPhieuNhap] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[SanPham]    Script Date: 12/14/2026 10:21:17 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[SanPham](
+	[MaSanPham] [varchar](20) NOT NULL,
+	[TenSanPham] [nvarchar](150) NOT NULL,
+	[MaDanhMuc] [varchar](20) NOT NULL,
+	[DonViTinh] [nvarchar](30) NOT NULL,
+	[SoLuongTon] [int] NOT NULL,
+	[TrangThai] [bit] NOT NULL,
+ CONSTRAINT [PK_SanPham] PRIMARY KEY CLUSTERED 
+(
+	[MaSanPham] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[DanhMuc] ADD  CONSTRAINT [DF_DanhMuc_TrangThai]  DEFAULT ((1)) FOR [TrangThai]
+GO
+ALTER TABLE [dbo].[NguoiDung] ADD  CONSTRAINT [DF_NguoiDung_TrangThai]  DEFAULT ((1)) FOR [TrangThai]
+GO
+ALTER TABLE [dbo].[NhaCungCap] ADD  CONSTRAINT [DF_NhaCungCap_TrangThai]  DEFAULT ((1)) FOR [TrangThai]
+GO
+ALTER TABLE [dbo].[PhieuNhap] ADD  CONSTRAINT [DF_PhieuNhap_NgayNhap]  DEFAULT (CONVERT([date],getdate())) FOR [NgayNhap]
+GO
+ALTER TABLE [dbo].[PhieuNhap] ADD  CONSTRAINT [DF_PhieuNhap_TrangThai]  DEFAULT (N'Nháp') FOR [TrangThai]
+GO
+ALTER TABLE [dbo].[SanPham] ADD  CONSTRAINT [DF_SanPham_SoLuongTon]  DEFAULT ((0)) FOR [SoLuongTon]
+GO
+ALTER TABLE [dbo].[SanPham] ADD  CONSTRAINT [DF_SanPham_TrangThai]  DEFAULT ((1)) FOR [TrangThai]
+GO
+ALTER TABLE [dbo].[ChiTietPhieuNhap]  WITH CHECK ADD  CONSTRAINT [FK_ChiTietPhieuNhap_PhieuNhap] FOREIGN KEY([MaPhieuNhap])
+REFERENCES [dbo].[PhieuNhap] ([MaPhieuNhap])
+GO
+ALTER TABLE [dbo].[ChiTietPhieuNhap] CHECK CONSTRAINT [FK_ChiTietPhieuNhap_PhieuNhap]
+GO
+ALTER TABLE [dbo].[ChiTietPhieuNhap]  WITH CHECK ADD  CONSTRAINT [FK_ChiTietPhieuNhap_SanPham] FOREIGN KEY([MaSanPham])
+REFERENCES [dbo].[SanPham] ([MaSanPham])
+GO
+ALTER TABLE [dbo].[ChiTietPhieuNhap] CHECK CONSTRAINT [FK_ChiTietPhieuNhap_SanPham]
+GO
+ALTER TABLE [dbo].[PhieuNhap]  WITH CHECK ADD  CONSTRAINT [FK_PhieuNhap_NguoiLap] FOREIGN KEY([MaNguoiLap])
+REFERENCES [dbo].[NguoiDung] ([MaNguoiDung])
+GO
+ALTER TABLE [dbo].[PhieuNhap] CHECK CONSTRAINT [FK_PhieuNhap_NguoiLap]
+GO
+ALTER TABLE [dbo].[PhieuNhap]  WITH CHECK ADD  CONSTRAINT [FK_PhieuNhap_NguoiXacNhan] FOREIGN KEY([NguoiXacNhan])
+REFERENCES [dbo].[NguoiDung] ([MaNguoiDung])
+GO
+ALTER TABLE [dbo].[PhieuNhap] CHECK CONSTRAINT [FK_PhieuNhap_NguoiXacNhan]
+GO
+ALTER TABLE [dbo].[PhieuNhap]  WITH CHECK ADD  CONSTRAINT [FK_PhieuNhap_NhaCungCap] FOREIGN KEY([MaNCC])
+REFERENCES [dbo].[NhaCungCap] ([MaNCC])
+GO
+ALTER TABLE [dbo].[PhieuNhap] CHECK CONSTRAINT [FK_PhieuNhap_NhaCungCap]
+GO
+ALTER TABLE [dbo].[SanPham]  WITH CHECK ADD  CONSTRAINT [FK_SanPham_DanhMuc] FOREIGN KEY([MaDanhMuc])
+REFERENCES [dbo].[DanhMuc] ([MaDanhMuc])
+GO
+ALTER TABLE [dbo].[SanPham] CHECK CONSTRAINT [FK_SanPham_DanhMuc]
+GO
+ALTER TABLE [dbo].[ChiTietPhieuNhap]  WITH CHECK ADD  CONSTRAINT [CK_ChiTietPhieuNhap_DonGia] CHECK  (([DonGia]>=(0)))
+GO
+ALTER TABLE [dbo].[ChiTietPhieuNhap] CHECK CONSTRAINT [CK_ChiTietPhieuNhap_DonGia]
+GO
+ALTER TABLE [dbo].[ChiTietPhieuNhap]  WITH CHECK ADD  CONSTRAINT [CK_ChiTietPhieuNhap_SLChungTu] CHECK  (([SoLuongTheoChungTu]>=(0)))
+GO
+ALTER TABLE [dbo].[ChiTietPhieuNhap] CHECK CONSTRAINT [CK_ChiTietPhieuNhap_SLChungTu]
+GO
+ALTER TABLE [dbo].[ChiTietPhieuNhap]  WITH CHECK ADD  CONSTRAINT [CK_ChiTietPhieuNhap_SLThucNhap] CHECK  (([SoLuongThucNhap]>(0)))
+GO
+ALTER TABLE [dbo].[ChiTietPhieuNhap] CHECK CONSTRAINT [CK_ChiTietPhieuNhap_SLThucNhap]
+GO
+ALTER TABLE [dbo].[NguoiDung]  WITH CHECK ADD  CONSTRAINT [CK_NguoiDung_VaiTro] CHECK  (([VaiTro]='NhanVienKho' OR [VaiTro]='QuanLyKho' OR [VaiTro]='QuanTriVien'))
+GO
+ALTER TABLE [dbo].[NguoiDung] CHECK CONSTRAINT [CK_NguoiDung_VaiTro]
+GO
+ALTER TABLE [dbo].[PhieuNhap]  WITH CHECK ADD  CONSTRAINT [CK_PhieuNhap_TrangThai] CHECK  (([TrangThai]=N'Đã hủy' OR [TrangThai]=N'Từ chối' OR [TrangThai]=N'Đã xác nhận' OR [TrangThai]=N'Chờ duyệt' OR [TrangThai]=N'Nháp'))
+GO
+ALTER TABLE [dbo].[PhieuNhap] CHECK CONSTRAINT [CK_PhieuNhap_TrangThai]
+GO
+ALTER TABLE [dbo].[PhieuNhap]  WITH CHECK ADD  CONSTRAINT [CK_PhieuNhap_TuChoi] CHECK  (([TrangThai]<>N'Từ chối' OR [LyDoTuChoi] IS NOT NULL AND len(ltrim(rtrim([LyDoTuChoi])))>(0)))
+GO
+ALTER TABLE [dbo].[PhieuNhap] CHECK CONSTRAINT [CK_PhieuNhap_TuChoi]
+GO
+ALTER TABLE [dbo].[PhieuNhap]  WITH CHECK ADD  CONSTRAINT [CK_PhieuNhap_XuLy] CHECK  ((NOT ([TrangThai]=N'Từ chối' OR [TrangThai]=N'Đã xác nhận') OR [NguoiXacNhan] IS NOT NULL AND [NgayXacNhan] IS NOT NULL))
+GO
+ALTER TABLE [dbo].[PhieuNhap] CHECK CONSTRAINT [CK_PhieuNhap_XuLy]
+GO
+ALTER TABLE [dbo].[SanPham]  WITH CHECK ADD  CONSTRAINT [CK_SanPham_SoLuongTon] CHECK  (([SoLuongTon]>=(0)))
+GO
+ALTER TABLE [dbo].[SanPham] CHECK CONSTRAINT [CK_SanPham_SoLuongTon]
+GO
