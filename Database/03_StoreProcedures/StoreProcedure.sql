@@ -1,10 +1,6 @@
-﻿-- 03_StoreProcedures
--- Tao cac stored procedure cua database QL_NhapKhoVPP.
-
-USE [QL_NhapKhoVPP]
+﻿USE [QL_NhapKhoVPP]
 GO
-
-/****** Object:  StoredProcedure [dbo].[usp_BaoCao_NhapKhoTheoKy]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_BaoCao_NhapKhoTheoKy]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -46,7 +42,7 @@ BEGIN
     ORDER BY pn.NgayNhap, pn.MaPhieuNhap, sp.MaSanPham;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_ChiTietPhieuNhap_Them]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_ChiTietPhieuNhap_Them]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -93,7 +89,19 @@ BEGIN
     VALUES (@MaPhieuNhap, @MaSanPham, @SoLuongTheoChungTu, @SoLuongThucNhap, @DonGia);
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_DanhMuc_DanhSach]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_ChiTietPhieuNhap_XoaTheoPhieu]    Script Date: 12/27/2026 7:38:19 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE PROCEDURE [dbo].[usp_ChiTietPhieuNhap_XoaTheoPhieu] @MaPhieuNhap INT
+AS
+BEGIN
+    DELETE ct FROM ChiTietPhieuNhap ct JOIN PhieuNhap pn ON pn.MaPhieuNhap = ct.MaPhieuNhap
+    WHERE ct.MaPhieuNhap = @MaPhieuNhap AND pn.TrangThai = N'Nháp';
+END
+GO
+/****** Object:  StoredProcedure [dbo].[usp_DanhMuc_DanhSach]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -113,7 +121,7 @@ BEGIN
     ORDER BY MaDanhMuc;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_DanhMuc_Sua]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_DanhMuc_Sua]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -147,7 +155,7 @@ BEGIN
     WHERE MaDanhMuc = @MaDanhMuc;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_DanhMuc_Them]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_DanhMuc_Them]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -177,7 +185,7 @@ BEGIN
     VALUES (@MaDanhMuc, @TenDanhMuc, @MoTa, 1);
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_DanhMuc_Xoa]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_DanhMuc_Xoa]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -204,7 +212,7 @@ BEGIN
     DELETE FROM DanhMuc WHERE MaDanhMuc = @MaDanhMuc;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_NguoiDung_DangNhap]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_NguoiDung_DangNhap]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -243,7 +251,7 @@ BEGIN
     SELECT @MaNguoiDung AS MaNguoiDung, @TenDangNhap AS TenDangNhap, @HoTen AS HoTen, @VaiTro AS VaiTro, @TrangThai AS TrangThai;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_NguoiDung_DanhSach]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_NguoiDung_DanhSach]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -265,7 +273,7 @@ BEGIN
     ORDER BY MaNguoiDung;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_NguoiDung_Sua]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_NguoiDung_Sua]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -295,7 +303,7 @@ BEGIN
     WHERE MaNguoiDung = @MaNguoiDung;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_NguoiDung_Them]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_NguoiDung_Them]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -327,7 +335,7 @@ BEGIN
     VALUES (@MaNguoiDung, @TenDangNhap, @MatKhauBam, @HoTen, @VaiTro, 1);
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_NhaCungCap_DanhSach]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_NhaCungCap_DanhSach]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -347,7 +355,7 @@ BEGIN
     ORDER BY MaNCC;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_NhaCungCap_Sua]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_NhaCungCap_Sua]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -387,7 +395,7 @@ BEGIN
     WHERE MaNCC = @MaNCC;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_NhaCungCap_Them]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_NhaCungCap_Them]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -420,7 +428,7 @@ BEGIN
     VALUES (@MaNCC, @TenNCC, @DiaChi, @SoDienThoai, @Email, @NguoiLienHe, 1);
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_NhaCungCap_Xoa]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_NhaCungCap_Xoa]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -447,7 +455,34 @@ BEGIN
     DELETE FROM NhaCungCap WHERE MaNCC = @MaNCC;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_PhieuNhap_LayChiTiet]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_PhieuNhap_GuiDuyet]    Script Date: 12/27/2026 7:38:19 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE PROCEDURE [dbo].[usp_PhieuNhap_GuiDuyet] @MaPhieuNhap INT, @MaNguoiDung VARCHAR(20)
+AS
+BEGIN
+    UPDATE PhieuNhap SET TrangThai = N'Chờ duyệt', LyDoTuChoi = NULL, NguoiXacNhan = NULL, NgayXacNhan = NULL
+    WHERE MaPhieuNhap = @MaPhieuNhap AND MaNguoiLap = @MaNguoiDung AND TrangThai IN (N'Nháp', N'Từ chối')
+      AND EXISTS (SELECT 1 FROM ChiTietPhieuNhap WHERE MaPhieuNhap = @MaPhieuNhap);
+    IF @@ROWCOUNT = 0 RAISERROR(N'Chỉ gửi duyệt phiếu Nháp/Từ chối do chính mình lập và có chi tiết.', 16, 1);
+END
+GO
+/****** Object:  StoredProcedure [dbo].[usp_PhieuNhap_Huy]    Script Date: 12/27/2026 7:38:19 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE PROCEDURE [dbo].[usp_PhieuNhap_Huy] @MaPhieuNhap INT, @MaNguoiDung VARCHAR(20)
+AS
+BEGIN
+    UPDATE PhieuNhap SET TrangThai = N'Đã hủy'
+    WHERE MaPhieuNhap = @MaPhieuNhap AND MaNguoiLap = @MaNguoiDung AND TrangThai IN (N'Nháp', N'Từ chối');
+    IF @@ROWCOUNT = 0 RAISERROR(N'Chỉ hủy phiếu Nháp hoặc Từ chối do chính mình lập.', 16, 1);
+END
+GO
+/****** Object:  StoredProcedure [dbo].[usp_PhieuNhap_LayChiTiet]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -503,61 +538,30 @@ BEGIN
     WHERE ct.MaPhieuNhap = @MaPhieuNhap;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_PhieuNhap_Sua]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_PhieuNhap_Sua]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-
-CREATE   PROCEDURE [dbo].[usp_PhieuNhap_Sua]
-    @MaPhieuNhap INT,
-    @MaNguoiLap  VARCHAR(20),
-    @NgayNhap    DATE,
-    @MaNCC       VARCHAR(20),
-    @SoChungTu   NVARCHAR(30) = NULL,
-    @GhiChu      NVARCHAR(255) = NULL
+-- Sua loi: sua phieu "Tu choi" bi vi pham CK_PhieuNhap_TuChoi vi LyDoTuChoi bi xoa ma trang thai giu nguyen
+CREATE PROCEDURE [dbo].[usp_PhieuNhap_Sua]
+    @MaPhieuNhap INT, @MaNguoiLap VARCHAR(20), @NgayNhap DATE, @MaNCC VARCHAR(20),
+    @SoChungTu NVARCHAR(30) = NULL, @GhiChu NVARCHAR(255) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
-
-    DECLARE @TrangThai NVARCHAR(20), @NguoiLapHienTai VARCHAR(20);
-    SELECT @TrangThai = TrangThai, @NguoiLapHienTai = MaNguoiLap
-    FROM PhieuNhap WHERE MaPhieuNhap = @MaPhieuNhap;
-
-    IF @TrangThai IS NULL
-    BEGIN
-        RAISERROR(N'Phiếu nhập không tồn tại.', 16, 1);
-        RETURN;
-    END;
-
-    IF @NguoiLapHienTai <> @MaNguoiLap
-    BEGIN
-        RAISERROR(N'Bạn chỉ được sửa phiếu nhập do chính mình lập.', 16, 1);
-        RETURN;
-    END;
-
-    IF @TrangThai NOT IN (N'Nháp', N'Từ chối')
-    BEGIN
-        RAISERROR(N'Chỉ được sửa phiếu ở trạng thái Nháp hoặc Từ chối.', 16, 1);
-        RETURN;
-    END;
-
+    IF NOT EXISTS (SELECT 1 FROM PhieuNhap WHERE MaPhieuNhap = @MaPhieuNhap AND MaNguoiLap = @MaNguoiLap
+                   AND TrangThai IN (N'Nháp', N'Từ chối'))
+    BEGIN RAISERROR(N'Chỉ được sửa phiếu Nháp hoặc Từ chối do chính mình lập.', 16, 1); RETURN; END;
     IF NOT EXISTS (SELECT 1 FROM NhaCungCap WHERE MaNCC = @MaNCC AND TrangThai = 1)
-    BEGIN
-        RAISERROR(N'Nhà cung cấp không tồn tại hoặc đang ngừng giao dịch.', 16, 1);
-        RETURN;
-    END;
+    BEGIN RAISERROR(N'Nhà cung cấp không tồn tại hoặc đang ngừng giao dịch.', 16, 1); RETURN; END;
 
-    UPDATE PhieuNhap
-    SET NgayNhap   = @NgayNhap,
-        MaNCC      = @MaNCC,
-        SoChungTu  = @SoChungTu,
-        GhiChu     = @GhiChu,
-        LyDoTuChoi = CASE WHEN @TrangThai = N'Từ chối' THEN NULL ELSE LyDoTuChoi END
+    UPDATE PhieuNhap SET NgayNhap = @NgayNhap, MaNCC = @MaNCC, SoChungTu = @SoChungTu, GhiChu = @GhiChu,
+        TrangThai = N'Nháp', LyDoTuChoi = NULL, NguoiXacNhan = NULL, NgayXacNhan = NULL
     WHERE MaPhieuNhap = @MaPhieuNhap;
 END
 GO
-/****** Object:  StoredProcedure [dbo].[usp_PhieuNhap_Them]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_PhieuNhap_Them]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -592,7 +596,7 @@ BEGIN
     SET @MaPhieuNhap = SCOPE_IDENTITY();
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_PhieuNhap_TimKiem]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_PhieuNhap_TimKiem]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -643,7 +647,47 @@ BEGIN
     ORDER BY pn.NgayNhap DESC, pn.MaPhieuNhap DESC;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_SanPham_Sua]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_PhieuNhap_TuChoi]    Script Date: 12/27/2026 7:38:19 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE PROCEDURE [dbo].[usp_PhieuNhap_TuChoi] @MaPhieuNhap INT, @MaNguoiDung VARCHAR(20), @LyDo NVARCHAR(255)
+AS
+BEGIN
+    IF LEN(LTRIM(ISNULL(@LyDo, N''))) = 0
+    BEGIN RAISERROR(N'Phải nhập lý do từ chối.', 16, 1); RETURN; END
+    UPDATE PhieuNhap SET TrangThai = N'Từ chối', NguoiXacNhan = @MaNguoiDung, NgayXacNhan = GETDATE(), LyDoTuChoi = @LyDo
+    WHERE MaPhieuNhap = @MaPhieuNhap AND TrangThai = N'Chờ duyệt' AND EXISTS (SELECT 1 FROM NguoiDung WHERE MaNguoiDung = @MaNguoiDung AND VaiTro = 'QuanLyKho' AND TrangThai = 1);
+    IF @@ROWCOUNT = 0 RAISERROR(N'Chỉ Quản lý kho được từ chối phiếu đang Chờ duyệt.', 16, 1);
+END
+GO
+/****** Object:  StoredProcedure [dbo].[usp_PhieuNhap_XacNhan]    Script Date: 12/27/2026 7:38:19 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE PROCEDURE [dbo].[usp_PhieuNhap_XacNhan] @MaPhieuNhap INT, @MaNguoiDung VARCHAR(20)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+    BEGIN TRANSACTION;
+    UPDATE PhieuNhap SET TrangThai = N'Đã xác nhận', NguoiXacNhan = @MaNguoiDung, NgayXacNhan = GETDATE()
+    WHERE MaPhieuNhap = @MaPhieuNhap AND TrangThai = N'Chờ duyệt' AND EXISTS (SELECT 1 FROM NguoiDung WHERE MaNguoiDung = @MaNguoiDung AND VaiTro = 'QuanLyKho' AND TrangThai = 1);
+    IF @@ROWCOUNT = 0
+    BEGIN
+        ROLLBACK;
+        RAISERROR(N'Chỉ Quản lý kho được xác nhận phiếu đang Chờ duyệt.', 16, 1);
+        RETURN;
+    END
+    UPDATE sp SET SoLuongTon = sp.SoLuongTon + ct.SoLuongThucNhap
+    FROM SanPham sp JOIN ChiTietPhieuNhap ct ON ct.MaSanPham = sp.MaSanPham
+    WHERE ct.MaPhieuNhap = @MaPhieuNhap;
+    COMMIT;
+END
+GO
+/****** Object:  StoredProcedure [dbo].[usp_SanPham_Sua]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -679,7 +723,7 @@ BEGIN
     WHERE MaSanPham = @MaSanPham;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_SanPham_Them]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_SanPham_Them]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -711,7 +755,7 @@ BEGIN
     VALUES (@MaSanPham, @TenSanPham, @MaDanhMuc, @DonViTinh, @SoLuongTon, 1);
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_SanPham_TimKiem]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_SanPham_TimKiem]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -740,7 +784,7 @@ BEGIN
     ORDER BY sp.MaSanPham;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_SanPham_Xoa]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_SanPham_Xoa]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -767,36 +811,31 @@ BEGIN
     DELETE FROM SanPham WHERE MaSanPham = @MaSanPham;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_ThongKe_TheoDanhMuc]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_ThongKe_TheoDanhMuc]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-
-CREATE   PROCEDURE [dbo].[usp_ThongKe_TheoDanhMuc]
-    @TuNgay  DATE,
-    @DenNgay DATE
+-- Sua loi: thong ke theo danh muc cong ca phieu chua xac nhan / ngoai ky
+CREATE PROCEDURE [dbo].[usp_ThongKe_TheoDanhMuc] @TuNgay DATE, @DenNgay DATE
 AS
 BEGIN
     SET NOCOUNT ON;
-
-    SELECT
-        dm.MaDanhMuc,
-        dm.TenDanhMuc,
-        ISNULL(SUM(ct.SoLuongThucNhap), 0) AS TongSoLuongNhap,
-        ISNULL(SUM(CAST(ct.SoLuongThucNhap AS BIGINT) * CAST(ct.DonGia AS BIGINT)), 0) AS TongGiaTriNhap
+    SELECT dm.MaDanhMuc, dm.TenDanhMuc,
+        ISNULL(SUM(x.SoLuongThucNhap), 0) AS TongSoLuongNhap,
+        ISNULL(SUM(CAST(x.SoLuongThucNhap AS BIGINT) * CAST(x.DonGia AS BIGINT)), 0) AS TongGiaTriNhap
     FROM DanhMuc dm
-    LEFT JOIN SanPham sp ON dm.MaDanhMuc = sp.MaDanhMuc
-    LEFT JOIN ChiTietPhieuNhap ct ON sp.MaSanPham = ct.MaSanPham
-    LEFT JOIN PhieuNhap pn
-        ON ct.MaPhieuNhap = pn.MaPhieuNhap
-       AND pn.TrangThai = N'Đã xác nhận'
-       AND pn.NgayNhap BETWEEN @TuNgay AND @DenNgay
+    LEFT JOIN (SELECT sp.MaDanhMuc, ct.SoLuongThucNhap, ct.DonGia
+               FROM ChiTietPhieuNhap ct
+               JOIN PhieuNhap pn ON pn.MaPhieuNhap = ct.MaPhieuNhap
+               JOIN SanPham sp ON sp.MaSanPham = ct.MaSanPham
+               WHERE pn.TrangThai = N'Đã xác nhận' AND pn.NgayNhap BETWEEN @TuNgay AND @DenNgay) x
+        ON x.MaDanhMuc = dm.MaDanhMuc
     GROUP BY dm.MaDanhMuc, dm.TenDanhMuc
     ORDER BY TongGiaTriNhap DESC, dm.TenDanhMuc;
-END;
+END
 GO
-/****** Object:  StoredProcedure [dbo].[usp_ThongKe_TheoNhaCungCap]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_ThongKe_TheoNhaCungCap]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -825,7 +864,7 @@ BEGIN
     ORDER BY TongGiaTriNhap DESC, ncc.TenNCC;
 END;
 GO
-/****** Object:  StoredProcedure [dbo].[usp_ThongKe_TheoThang]    Script Date: 12/14/2026 10:21:17 AM ******/
+/****** Object:  StoredProcedure [dbo].[usp_ThongKe_TheoThang]    Script Date: 12/27/2026 7:38:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -852,8 +891,4 @@ BEGIN
     GROUP BY YEAR(pn.NgayNhap), MONTH(pn.NgayNhap), FORMAT(pn.NgayNhap, 'yyyy-MM')
     ORDER BY Nam, Thang;
 END;
-GO
-USE [master]
-GO
-ALTER DATABASE [QL_NhapKhoVPP] SET  READ_WRITE 
 GO
