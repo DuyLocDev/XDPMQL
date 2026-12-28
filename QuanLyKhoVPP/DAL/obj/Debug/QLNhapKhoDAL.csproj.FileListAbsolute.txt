@@ -1,7 +1,0 @@
-D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\DAL\bin\Debug\QuanLyKhoVPP.DAL.dll
-D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\DAL\bin\Debug\QuanLyKhoVPP.DAL.pdb
-D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\DAL\bin\Debug\QuanLyKhoVPP.DTO.dll
-D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\DAL\bin\Debug\QuanLyKhoVPP.DTO.pdb
-D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\DAL\obj\Debug\QLNhapKhoDAL.csprojResolveAssemblyReference.cache
-D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\DAL\obj\Debug\QuanLyKhoVPP.DAL.dll
-D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\DAL\obj\Debug\QuanLyKhoVPP.DAL.pdb

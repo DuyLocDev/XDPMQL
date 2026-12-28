@@ -6,7 +6,7 @@ using System.Data.SqlClient;
 // Lop DAL: noi duy nhat lam viec voi SQL Server
 namespace QuanLyKhoVPP.DAL
 {
-    internal static class DbHelper
+    internal static class DataProvider
     {
         public static SqlConnection Open()
         {

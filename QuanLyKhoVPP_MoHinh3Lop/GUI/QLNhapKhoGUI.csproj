@@ -31,11 +31,21 @@
     <Compile Include="Program.cs" />
     <Compile Include="Printer.cs" />
     <Compile Include="Ui.cs" />
-    <Compile Include="CatalogPage.cs" />
-    <Compile Include="PhieuNhapPage.cs" />
-    <Compile Include="PhieuNhapForm.cs" />
-    <Compile Include="BaoCaoPage.cs" />
-    <Compile Include="Forms.cs" />
+    <Compile Include="CatalogPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PhieuNhapPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PhieuNhapForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BaoCaoPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>

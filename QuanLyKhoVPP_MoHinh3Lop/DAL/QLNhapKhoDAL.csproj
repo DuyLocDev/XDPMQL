@@ -23,7 +23,7 @@
     <Reference Include="System.Configuration" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DbHelper.cs" />
+    <Compile Include="DataProvider.cs" />
     <Compile Include="CatalogDAL.cs" />
     <Compile Include="PhieuNhapDAL.cs" />
   </ItemGroup>
