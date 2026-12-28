@@ -1,0 +1,9 @@
+D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\BLL\bin\Debug\QuanLyKhoVPP.BLL.dll
+D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\BLL\bin\Debug\QuanLyKhoVPP.BLL.pdb
+D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\BLL\bin\Debug\QuanLyKhoVPP.DAL.dll
+D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\BLL\bin\Debug\QuanLyKhoVPP.DTO.dll
+D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\BLL\bin\Debug\QuanLyKhoVPP.DTO.pdb
+D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\BLL\bin\Debug\QuanLyKhoVPP.DAL.pdb
+D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\BLL\obj\Debug\BLL.csprojResolveAssemblyReference.cache
+D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\BLL\obj\Debug\QuanLyKhoVPP.BLL.dll
+D:\QuanLyKhoVPP_3Lop\QuanLyKhoVPP\BLL\obj\Debug\QuanLyKhoVPP.BLL.pdb
