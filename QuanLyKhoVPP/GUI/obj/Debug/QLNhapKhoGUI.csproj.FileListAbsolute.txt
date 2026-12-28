@@ -1,0 +1,12 @@
+D:\XDPMQL_CODE_HOANCHINH\QuanLyKhoVPP\GUI\bin\Debug\QuanLyKhoVPP.exe.config
+D:\XDPMQL_CODE_HOANCHINH\QuanLyKhoVPP\GUI\bin\Debug\QuanLyKhoVPP.exe
+D:\XDPMQL_CODE_HOANCHINH\QuanLyKhoVPP\GUI\bin\Debug\QuanLyKhoVPP.pdb
+D:\XDPMQL_CODE_HOANCHINH\QuanLyKhoVPP\GUI\bin\Debug\QuanLyKhoVPP.BLL.dll
+D:\XDPMQL_CODE_HOANCHINH\QuanLyKhoVPP\GUI\bin\Debug\QuanLyKhoVPP.DTO.dll
+D:\XDPMQL_CODE_HOANCHINH\QuanLyKhoVPP\GUI\bin\Debug\QuanLyKhoVPP.DAL.dll
+D:\XDPMQL_CODE_HOANCHINH\QuanLyKhoVPP\GUI\bin\Debug\QuanLyKhoVPP.DTO.pdb
+D:\XDPMQL_CODE_HOANCHINH\QuanLyKhoVPP\GUI\bin\Debug\QuanLyKhoVPP.BLL.pdb
+D:\XDPMQL_CODE_HOANCHINH\QuanLyKhoVPP\GUI\bin\Debug\QuanLyKhoVPP.DAL.pdb
+D:\XDPMQL_CODE_HOANCHINH\QuanLyKhoVPP\GUI\obj\Debug\QLNhapKhoGUI.csprojResolveAssemblyReference.cache
+D:\XDPMQL_CODE_HOANCHINH\QuanLyKhoVPP\GUI\obj\Debug\QuanLyKhoVPP.exe
+D:\XDPMQL_CODE_HOANCHINH\QuanLyKhoVPP\GUI\obj\Debug\QuanLyKhoVPP.pdb
